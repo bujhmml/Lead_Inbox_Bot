@@ -1,0 +1,11 @@
+services:
+  leadflow-bot:
+    build: .
+    container_name: leadflow-bot
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
